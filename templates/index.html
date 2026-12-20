@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate GCD and LCM and explore the calculation with interactive factor blocks.">
+  <title>GCD / LCM Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='factors.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+<div id="factor-dismantle-app">
+
+<header><div class="logo">GCD <span>/</span> LCM</div><nav aria-label="App menu"><button type="button" class="nav-calc" aria-pressed="false">Calculator</button><button type="button" class="nav-vis" aria-pressed="true">Visualize</button></nav></header>
+<main>
+<h1 class="page-title">Visualize</h1>
+<form class="form" novalidate aria-busy="false"><div><label for="dismantle-a">First number</label><input id="dismantle-a" inputmode="numeric" type="text" autocomplete="off" value="12" placeholder="12"></div><div><label for="dismantle-b">Second number</label><input id="dismantle-b" inputmode="numeric" type="text" autocomplete="off" value="18" placeholder="18"></div><button type="submit" class="primary submit">Start</button></form>
+<p class="error" role="alert" hidden></p>
+<div class="samples"><span>Examples</span><button type="button" class="sample" data-a="12" data-b="18">12, 18</button><button type="button" class="sample" data-a="8" data-b="20">8, 20</button><button type="button" class="sample" data-a="7" data-b="11">7, 11</button></div>
+<section class="calculator" hidden aria-label="Calculator results"><div class="calc-grid"><div class="calc-result"><div class="calc-name">GCD</div><div class="calc-number calc-gcd">6</div><div class="calc-description">Greatest common divisor</div></div><div class="calc-result"><div class="calc-name">LCM</div><div class="calc-number calc-lcm">36</div><div class="calc-description">Least common multiple</div></div></div><button type="button" class="calc-visual">Visualize calculation →</button></section>
+<section class="visualization" aria-label="Step-by-step factor blocks">
+<div class="board" hidden>
+<div class="board-header"><div class="phase-list"><span class="phase current" data-phase="0">Break</span><span class="phase-arrow" aria-hidden="true">→</span><span class="phase" data-phase="1">Match</span><span class="phase-arrow" aria-hidden="true">→</span><span class="phase" data-phase="2">Build</span></div><span class="step-count">Step 1</span></div>
+<div class="workspace"><div class="lanes"><div class="lane"><div class="lane-name">First<strong class="original-a">12</strong></div><div class="blocks lane-a" aria-label="First number blocks"><span class="block">12</span></div></div><div class="lane"><div class="lane-name">Second<strong class="original-b">18</strong></div><div class="blocks lane-b" aria-label="Second number blocks"><span class="block orange">18</span></div></div></div><section class="explain" aria-live="polite"><h2 class="step-title">Break into blocks</h2><div class="group-visual" hidden></div><div class="equation-line" hidden></div><p class="step-note">Tap Split next.</p></section></div>
+<div class="workbench" hidden><div class="tray"><h3>GCD · Shared blocks</h3><div class="tray-blocks shared-tray"></div><div class="tray-result gcd" hidden></div></div><div class="tray"><h3>LCM · Shared + leftover blocks</h3><div class="tray-blocks all-tray"></div><div class="tray-result lcm" hidden></div></div></div>
+<div class="progress-line" role="progressbar" aria-label="Calculation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar-value"></div></div>
+<div class="control-row"><button type="button" class="previous" disabled>← Back</button><button type="button" class="play">▶ Play</button><button type="button" class="primary next">Split next →</button></div>
+</div></section>
+</main>
+<noscript><p>Please enable JavaScript to use the calculator and visualization.</p></noscript>
+</div>
+</body>
+</html>
