@@ -2,6 +2,8 @@
 
 A Flask web application that calculates the greatest common divisor (GCD) and least common multiple (LCM) of two integers. It includes a clean calculator and a step-by-step visual learning mode.
 
+**Live application:** [GCD & LCM Calculator](https://gcd-lcm-calculator-psi.vercel.app)
+
 ## Features
 
 - Calculate GCD and LCM using Python's built-in `math.gcd()` and `math.lcm()`.
@@ -77,7 +79,7 @@ The Python tests cover the HTTP API, validation, static resources and number edg
 3. Use the repository root as the project root. Vercel recognizes the Flask application in `app.py` and installs `requirements.txt`.
 4. Deploy the project and open the generated HTTPS URL.
 
-No environment variables or database setup are required. The Hobby plan has free-tier usage limits and can have occasional cold starts; deployment is not yet performed by this branch.
+No environment variables or database setup are required. The Hobby plan has free-tier usage limits and can have occasional cold starts; the application is deployed and available at the live URL above.
 
 ## Repository structure
 
